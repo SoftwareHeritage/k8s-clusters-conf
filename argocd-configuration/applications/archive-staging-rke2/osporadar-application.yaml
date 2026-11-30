@@ -6,7 +6,9 @@ metadata:
   name: archive-staging-rke2-osporadar
   namespace: argocd
 spec:
-  project: default
+  # Manually created project to allow sync even with the main sync-window enabled in the
+  # 'default' project.
+  project: auto-sync-project
   source:
     repoURL: 'https://gitlab.softwareheritage.org/swh/devel/swh-osporadar-deployment.git'
     path: ./swh-osporadar
