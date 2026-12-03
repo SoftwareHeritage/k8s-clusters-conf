@@ -7,8 +7,8 @@ metadata:
   finalizers:
     - ceph.rook.io/disaster-protection
 data:
-  data: "chaillot=192.168.100.35:6789,branly=192.168.100.108:6789,mucem=192.168.100.33:6789"
-  mapping: '{}'
+  data: "mucem=192.168.100.33:6789,chaillot=192.168.100.35:6789,branly=192.168.100.108:6789"
+  mapping: '{"node":{}}'
   maxMonId: '0'
 ---
 apiVersion: storage.k8s.io/v1
