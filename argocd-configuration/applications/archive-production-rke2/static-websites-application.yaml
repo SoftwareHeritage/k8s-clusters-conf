@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: archive-production-rke2-swh-static-websites
+  namespace: argocd
+spec:
+  project: auto-sync-project
+
+  source:
+    repoURL: 'https://gitlab.softwareheritage.org/swh/infra/swh-static-websites.git'
+    targetRevision: main
+    path: .
+
+    helm:
+      releaseName: swh-static-websites
+      valueFiles:
+        - values.yaml
+        - values/default.yaml
+        - values/production/values.yaml
+
+  destination:
+    server: https://rancher.euwest.azure.internal.softwareheritage.org/k8s/clusters/c-m-75xcg59s
+    namespace: swh-cassandra
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
