@@ -8,7 +8,7 @@ spec:
   project: default # Todo define a project to limit the deployment types
   source:
     repoURL: https://github.com/keycloak/keycloak-k8s-resources
-    targetRevision: 26.7.3
+    targetRevision: 26.8.3
     path: kubernetes
   destination:
     server: https://rancher.euwest.azure.internal.softwareheritage.org/k8s/clusters/c-m-682nvssh
